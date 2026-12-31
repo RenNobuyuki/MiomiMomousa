@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolusi Tahun Baru ✨</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#ffb3c6">
+    
+    <link rel="stylesheet" href="style.css?v=13">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- AUDIO BACKGROUND -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="background-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TOMBOL SOUND TOGGLE -->
+<button class="sound-toggle" id="soundToggle" title="Musik On/Off">
+    <svg class="icon-on" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <svg class="icon-off" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:none;">
+        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+</button>
+
+<!-- TOMBOL MODE TOGGLE -->
+<button class="mode-toggle" id="modeToggle" title="Ganti Mode">
+    <span class="mode-label" id="modeLabel">🔐 Admin</span>
+</button>
+
+<!-- TOAST NOTIFIKASI -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================
+     MODE PENGIRIM
+     ============================================ -->
+<div class="app-mode sender-mode" id="senderMode">
+    <div class="stage">
+
+        <!-- SCENE 1: KERTAS RESOLUSI (BANYAK KELINCI) -->
+        <div class="scene scene-1 active" id="scene1">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Resolusi Tahun Baru" class="logo">
+            </div>
+
+            <svg class="bunny-deco bunny-left" viewBox="0 0 100 100" width="70" height="70">
+                <ellipse cx="50" cy="75" rx="25" ry="20" fill="#fff"/>
+                <ellipse cx="38" cy="55" rx="10" ry="20" fill="#fff"/>
+                <ellipse cx="62" cy="55" rx="10" ry="20" fill="#fff"/>
+                <ellipse cx="38" cy="55" rx="6" ry="15" fill="#ffb3c6"/>
+                <ellipse cx="62" cy="55" rx="6" ry="15" fill="#ffb3c6"/>
+                <circle cx="50" cy="70" r="18" fill="#fff"/>
+                <circle cx="44" cy="68" r="2" fill="#2d1b3d"/>
+                <circle cx="56" cy="68" r="2" fill="#2d1b3d"/>
+                <circle cx="50" cy="73" r="2" fill="#ff8fab"/>
+            </svg>
+
+            <svg class="bunny-deco bunny-right" viewBox="0 0 100 100" width="60" height="60">
+                <ellipse cx="50" cy="75" rx="22" ry="18" fill="#fff"/>
+                <ellipse cx="40" cy="58" rx="8" ry="17" fill="#fff"/>
+                <ellipse cx="60" cy="58" rx="8" ry="17" fill="#fff"/>
+                <ellipse cx="40" cy="58" rx="5" ry="12" fill="#ffb3c6"/>
+                <ellipse cx="60" cy="58" rx="5" ry="12" fill="#ffb3c6"/>
+                <circle cx="50" cy="72" r="16" fill="#fff"/>
+                <circle cx="45" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="55" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="50" cy="74" r="1.5" fill="#ff8fab"/>
+            </svg>
+
+            <svg class="bunny-deco bunny-peek-left" viewBox="0 0 100 100" width="50" height="50">
+                <ellipse cx="50" cy="75" rx="22" ry="18" fill="#fff"/>
+                <ellipse cx="40" cy="55" rx="8" ry="18" fill="#fff"/>
+                <ellipse cx="60" cy="55" rx="8" ry="18" fill="#fff"/>
+                <ellipse cx="40" cy="55" rx="5" ry="12" fill="#ffb3c6"/>
+                <ellipse cx="60" cy="55" rx="5" ry="12" fill="#ffb3c6"/>
+                <circle cx="50" cy="72" r="16" fill="#fff"/>
+                <circle cx="45" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="55" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="50" cy="74" r="1.5" fill="#ff8fab"/>
+            </svg>
+
+            <svg class="bunny-deco bunny-float-right" viewBox="0 0 100 100" width="45" height="45">
+                <ellipse cx="50" cy="75" rx="20" ry="16" fill="#fff"/>
+                <ellipse cx="42" cy="58" rx="7" ry="15" fill="#fff"/>
+                <ellipse cx="58" cy="58" rx="7" ry="15" fill="#fff"/>
+                <ellipse cx="42" cy="58" rx="4" ry="10" fill="#ffb3c6"/>
+                <ellipse cx="58" cy="58" rx="4" ry="10" fill="#ffb3c6"/>
+                <circle cx="50" cy="72" r="14" fill="#fff"/>
+                <circle cx="46" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="54" cy="70" r="1.5" fill="#2d1b3d"/>
+                <circle cx="50" cy="74" r="1.5" fill="#ff8fab"/>
+            </svg>
+
+            <svg class="bunny-deco bunny-sleep" viewBox="0 0 100 100" width="55" height="55">
+                <ellipse cx="50" cy="70" rx="25" ry="15" fill="#fff"/>
+                <ellipse cx="35" cy="55" rx="8" ry="14" fill="#fff" transform="rotate(-20 35 55)"/>
+                <ellipse cx="65" cy="55" rx="8" ry="14" fill="#fff" transform="rotate(20 65 55)"/>
+                <ellipse cx="35" cy="55" rx="5" ry="9" fill="#ffb3c6" transform="rotate(-20 35 55)"/>
+                <ellipse cx="65" cy="55" rx="5" ry="9" fill="#ffb3c6" transform="rotate(20 65 55)"/>
+                <circle cx="50" cy="68" r="16" fill="#fff"/>
+                <path d="M 42 68 Q 44 66 46 68" stroke="#2d1b3d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 54 68 Q 56 66 58 68" stroke="#2d1b3d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <circle cx="50" cy="72" r="1.5" fill="#ff8fab"/>
+                <text x="70" y="55" font-family="Caveat, cursive" font-size="14" fill="#ffb3c6" font-weight="700">z</text>
+                <text x="78" y="48" font-family="Caveat, cursive" font-size="11" fill="#ffb3c6" font-weight="700">z</text>
+                <text x="84" y="42" font-family="Caveat, cursive" font-size="9" fill="#ffb3c6" font-weight="700">z</text>
+            </svg>
+
+            <svg class="bunny-deco bunny-tiny" viewBox="0 0 100 100" width="35" height="35">
+                <ellipse cx="50" cy="75" rx="18" ry="14" fill="#fff"/>
+                <ellipse cx="43" cy="60" rx="6" ry="13" fill="#fff"/>
+                <ellipse cx="57" cy="60" rx="6" ry="13" fill="#fff"/>
+                <circle cx="50" cy="73" r="12" fill="#fff"/>
+            </svg>
+
+            <div class="paper">
+                <div class="paper-title">Resolusiku</div>
+                <div class="paper-year">~ 2027 ~</div>
+
+                <form id="resolutionForm">
+                    <div class="form-group">
+                        <label>Nama</label>
+                        <input type="text" id="inputNama" placeholder="Siapa namamu?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Resolusiku di tahun 2027...</label>
+                        <textarea id="inputResolusi" placeholder="Di 2027 aku mau..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-lanjut" id="btnLanjut">Kirim Surat ✨</button>
+                </form>
+            </div>
+
+            <div class="magic-sparkles" id="magicSparkles1"></div>
+        </div>
+
+        <!-- SCENE 2: AMPLOP (1 KELINCI DI BAWAH) -->
+        <div class="scene scene-2" id="scene2">
+            <div class="envelope-stage">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+
+                    <svg class="peeking-bunny" id="peekingBunny" viewBox="0 0 100 100" width="90" height="90">
+                        <ellipse cx="50" cy="75" rx="28" ry="22" fill="#fff"/>
+                        <ellipse cx="35" cy="50" rx="11" ry="22" fill="#fff"/>
+                        <ellipse cx="65" cy="50" rx="11" ry="22" fill="#fff"/>
+                        <ellipse cx="35" cy="50" rx="7" ry="16" fill="#ffb3c6"/>
+                        <ellipse cx="65" cy="50" rx="7" ry="16" fill="#ffb3c6"/>
+                        <circle cx="50" cy="70" r="20" fill="#fff"/>
+                        <circle cx="43" cy="68" r="2.5" fill="#2d1b3d"/>
+                        <circle cx="57" cy="68" r="2.5" fill="#2d1b3d"/>
+                        <circle cx="50" cy="74" r="2.5" fill="#ff8fab"/>
+                        <path d="M 45 78 Q 50 82 55 78" stroke="#2d1b3d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="mini-letter" id="miniLetter">
+                        <div class="mini-to" id="miniTo"></div>
+                        <div class="mini-content" id="miniContent"></div>
+                    </div>
+
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    <div class="seal" id="seal">27</div>
+                </div>
+
+                <svg class="bunny-under-envelope" id="bunnyUnderEnvelope" viewBox="0 0 100 100" width="70" height="70">
+                    <ellipse cx="50" cy="70" rx="22" ry="18" fill="#fff"/>
+                    <ellipse cx="38" cy="52" rx="8" ry="18" fill="#fff"/>
+                    <ellipse cx="62" cy="52" rx="8" ry="18" fill="#fff"/>
+                    <ellipse cx="38" cy="52" rx="5" ry="12" fill="#ffb3c6"/>
+                    <ellipse cx="62" cy="52" rx="5" ry="12" fill="#ffb3c6"/>
+                    <circle cx="50" cy="68" r="16" fill="#fff"/>
+                    <circle cx="45" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="55" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="50" cy="71" r="2" fill="#ff8fab"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- SCENE 3: LANGIT MALAM -->
+        <div class="scene scene-3" id="scene3">
+            <div class="sky" id="sky"></div>
+
+            <div class="moon" id="moon">
+                <svg class="moon-bunny" viewBox="0 0 100 100" width="50" height="50">
+                    <ellipse cx="50" cy="60" rx="18" ry="14" fill="rgba(255,255,255,0.25)"/>
+                    <ellipse cx="40" cy="45" rx="6" ry="14" fill="rgba(255,255,255,0.25)"/>
+                    <ellipse cx="60" cy="45" rx="6" ry="14" fill="rgba(255,255,255,0.25)"/>
+                    <circle cx="50" cy="58" r="12" fill="rgba(255,255,255,0.25)"/>
+                </svg>
+            </div>
+
+            <div class="jumping-bunny" id="jumpingBunny">
+                <svg viewBox="0 0 100 100" width="80" height="80">
+                    <ellipse cx="50" cy="70" rx="22" ry="18" fill="#fff"/>
+                    <ellipse cx="38" cy="52" rx="8" ry="18" fill="#fff"/>
+                    <ellipse cx="62" cy="52" rx="8" ry="18" fill="#fff"/>
+                    <ellipse cx="38" cy="52" rx="5" ry="12" fill="#ffb3c6"/>
+                    <ellipse cx="62" cy="52" rx="5" ry="12" fill="#ffb3c6"/>
+                    <circle cx="50" cy="68" r="16" fill="#fff"/>
+                    <circle cx="45" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="55" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="50" cy="71" r="2" fill="#ff8fab"/>
+                    <ellipse cx="30" cy="85" rx="8" ry="4" fill="#fff"/>
+                    <ellipse cx="70" cy="85" rx="8" ry="4" fill="#fff"/>
+                </svg>
+            </div>
+
+            <div class="flying-envelope" id="flyingEnvelope">
+                <div class="mini-env">
+                    <div class="env-body"></div>
+                    <div class="env-flap"></div>
+                </div>
+            </div>
+
+            <div class="final-message" id="finalMessage">
+                <h2>Yeay, Nyampe ! Makasih...</h2>
+                <p>Resolusimu udah Mio terima,</p>
+                <span class="name-highlight" id="finalName"></span>
+                <p>Awas ya kalau cuma wacana~</p>
+                <p>Semoga tahun 2027 jadi tahun yang menyenangkan .. semangat !!✨</p>
+                <button class="btn-reset" id="btnReset">Tulis Lagi</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ============================================
+     MODE ADMIN
+     ============================================ -->
+<div class="app-mode admin-mode" id="adminMode" style="display:none;">
+    <div class="admin-sky" id="adminSky"></div>
+    
+    <div class="admin-moon">
+        <svg class="admin-moon-bunny" viewBox="0 0 100 100" width="60" height="60">
+            <ellipse cx="50" cy="60" rx="18" ry="14" fill="rgba(255,255,255,0.3)"/>
+            <ellipse cx="40" cy="45" rx="6" ry="14" fill="rgba(255,255,255,0.3)"/>
+            <ellipse cx="60" cy="45" rx="6" ry="14" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="50" cy="58" r="12" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+    </div>
+    
+    <div class="admin-bunny">
+        <svg viewBox="0 0 100 100" width="50" height="50">
+            <ellipse cx="50" cy="70" rx="20" ry="15" fill="#fff"/>
+            <ellipse cx="40" cy="50" rx="7" ry="15" fill="#fff"/>
+            <ellipse cx="60" cy="50" rx="7" ry="15" fill="#fff"/>
+            <ellipse cx="40" cy="50" rx="4" ry="10" fill="#ffb3c6"/>
+            <ellipse cx="60" cy="50" rx="4" ry="10" fill="#ffb3c6"/>
+            <circle cx="50" cy="68" r="14" fill="#fff"/>
+            <circle cx="45" cy="66" r="1.5" fill="#2d1b3d"/>
+            <circle cx="55" cy="66" r="1.5" fill="#2d1b3d"/>
+            <circle cx="50" cy="70" r="1.5" fill="#ff8fab"/>
+        </svg>
+    </div>
+    
+    <div class="admin-content">
+        <div class="logo-container admin-logo">
+            <img src="logo.png" alt="Logo Resolusi Tahun Baru" class="logo">
+        </div>
+
+        <div class="admin-header">
+            <h1>💌 Arsip Mio</h1>
+            <p>Resolusi Tahun Baru 2027 Memios</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalSurat">0</span>
+                    <span class="stat-label">Total Surat</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="belumDibaca">0</span>
+                    <span class="stat-label">Belum Dibaca</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <button class="btn-refresh" id="btnRefresh">🔄 Refresh</button>
+            <button class="btn-clear" id="btnClear">🗑️ Hapus Semua</button>
+            <button class="btn-logout" id="btnLogout">🚪 Logout</button>
+        </div>
+
+        <div class="single-surat-view" id="singleSuratView">
+            <div class="empty-state" id="emptyState">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                    <ellipse cx="50" cy="70" rx="25" ry="20" fill="#fff"/>
+                    <ellipse cx="38" cy="50" rx="10" ry="20" fill="#fff"/>
+                    <ellipse cx="62" cy="50" rx="10" ry="20" fill="#fff"/>
+                    <ellipse cx="38" cy="50" rx="6" ry="15" fill="#ffb3c6"/>
+                    <ellipse cx="62" cy="50" rx="6" ry="15" fill="#ffb3c6"/>
+                    <circle cx="50" cy="68" r="18" fill="#fff"/>
+                    <circle cx="44" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="56" cy="66" r="2" fill="#2d1b3d"/>
+                    <circle cx="50" cy="71" r="2" fill="#ff8fab"/>
+                </svg>
+                <h3>Belum ada surat</h3>
+                <p>Surat resolusi akan muncul di sini setelah dikirim</p>
+            </div>
+
+            <div class="surat-slide" id="suratSlide" style="display:none;">
+                <div class="surat-slide-inner" id="suratSlideInner">
+                    <div class="surat-slide-header">
+                        <div class="surat-slide-counter">
+                            <span id="slideCounter">1 / 1</span>
+                        </div>
+                        <span class="surat-badge" id="suratBadge">📩 Baru</span>
+                    </div>
+                    <div class="surat-slide-body">
+                        <h2 class="surat-slide-nama" id="slideNama"></h2>
+                        <div class="surat-slide-content" id="slideContent"></div>
+                    </div>
+                </div>
+
+                <div class="slide-nav">
+                    <button class="nav-btn nav-prev" id="btnPrev">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                        </svg>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button class="nav-btn nav-next" id="btnNext">
+                        <span>Selanjutnya</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modalDetail">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-header">
+                <h2 id="modalNama"></h2>
+            </div>
+            <div class="modal-body">
+                <p id="modalResolusi"></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-delete" id="btnDelete">🗑️ Hapus Surat Ini</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PASSWORD ADMIN -->
+<div class="modal password-modal" id="passwordModal">
+    <div class="password-modal-content">
+        <button class="modal-close" id="passwordModalClose">✕</button>
+        <div class="password-header">
+            <div class="password-icon">🔐</div>
+            <h2>Masuk Admin</h2>
+            <p>Masukkan password untuk mengakses kotak surat</p>
+        </div>
+        <form id="passwordForm">
+            <div class="password-input-group">
+                <input type="password" id="adminPassword" placeholder="Masukkan password..." required autocomplete="off">
+                <button type="button" class="toggle-password" id="togglePassword">👁️</button>
+            </div>
+            <div class="password-error" id="passwordError">Password salah! Coba lagi.</div>
+            <div class="password-remember">
+                <input type="checkbox" id="rememberMe">
+                <label for="rememberMe">Ingat saya di perangkat ini</label>
+            </div>
+            <button type="submit" class="btn-password-submit">Masuk ✨</button>
+        </form>
+        <div class="password-hint">
+            <p>💡 Hint: <strong>Cek DM Ren Ganteng :3</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDK (Realtime Database) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script src="script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
